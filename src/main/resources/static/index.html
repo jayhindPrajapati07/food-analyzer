@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NutriScope</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">NutriScope</div>
+  <div class="datenav">
+    <button id="prevDay" aria-label="Previous day">&#8249;</button>
+    <span id="dateLabel"></span>
+    <button id="nextDay" aria-label="Next day">&#8250;</button>
+  </div>
+  <button id="profileBtn" class="ghost">Goals</button>
+</header>
+
+<main>
+  <section class="grid top">
+    <div class="card energy">
+      <h2>Energy</h2>
+      <div class="ring-wrap">
+        <svg viewBox="0 0 120 120" class="ring">
+          <circle cx="60" cy="60" r="52" class="track"/>
+          <circle cx="60" cy="60" r="52" class="bar" id="calRing"/>
+        </svg>
+        <div class="ring-text">
+          <div id="calConsumed" class="big">0</div>
+          <div class="muted">of <span id="calTarget">0</span> kcal</div>
+          <div id="calRemaining" class="small"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card macros">
+      <h2>Macros</h2>
+      <div id="macroBars"></div>
+      <div id="macroSplit" class="muted small"></div>
+    </div>
+
+    <div class="card score">
+      <h2>Food quality</h2>
+      <div class="score-wrap">
+        <div id="dayScore" class="score-num">&ndash;</div>
+        <div id="dayGrade" class="grade"></div>
+      </div>
+      <ul id="dayInsights" class="insights"></ul>
+    </div>
+  </section>
+
+  <section class="grid main">
+    <div class="card log">
+      <h2>Log a meal</h2>
+      <form id="analyzeForm">
+        <div class="row">
+          <select id="mealType">
+            <option value="BREAKFAST">Breakfast</option>
+            <option value="LUNCH">Lunch</option>
+            <option value="DINNER">Dinner</option>
+            <option value="SNACK">Snack</option>
+          </select>
+          <input type="time" id="mealTime">
+        </div>
+        <textarea id="description" rows="3"
+                  placeholder="e.g. 2 rotis, a bowl of dal, 100g paneer and a salad"></textarea>
+        <label class="photo">
+          <input type="file" id="photo" accept="image/jpeg,image/png,image/webp,image/gif">
+          <span id="photoLabel">Add a photo</span>
+        </label>
+        <img id="photoPreview" alt="" hidden>
+        <button type="submit" id="analyzeBtn">Analyze</button>
+        <div id="aiStatus" class="muted small"></div>
+      </form>
+
+      <div id="preview" hidden>
+        <div class="preview-head">
+          <div>
+            <input id="previewName" class="title-input">
+            <div id="previewMeta" class="muted small"></div>
+          </div>
+          <div class="pill" id="previewScore"></div>
+        </div>
+        <table class="items">
+          <thead><tr><th>Item</th><th>g</th><th>kcal</th><th>P</th><th>C</th><th>F</th><th></th></tr></thead>
+          <tbody id="previewItems"></tbody>
+          <tfoot><tr id="previewTotals"></tr></tfoot>
+        </table>
+        <div id="previewNotes" class="muted small"></div>
+        <ul id="previewInsights" class="insights"></ul>
+        <div class="row">
+          <button id="saveMeal">Log meal</button>
+          <button id="cancelPreview" class="ghost">Discard</button>
+        </div>
+      </div>
+      <div id="error" class="error" hidden></div>
+    </div>
+
+    <div class="card timeline">
+      <h2>Meals</h2>
+      <div id="meals"></div>
+    </div>
+  </section>
+
+  <section class="card week">
+    <h2>Last 7 days</h2>
+    <div id="weekChart" class="week-chart"></div>
+    <div id="weekStats" class="muted small"></div>
+  </section>
+</main>
+
+<dialog id="profileDialog">
+  <form method="dialog" id="profileForm">
+    <h2>Goals &amp; body</h2>
+    <div class="form-grid">
+      <label>Age <input type="number" name="age" min="13" max="100" required></label>
+      <label>Sex
+        <select name="sex"><option value="MALE">Male</option><option value="FEMALE">Female</option></select>
+      </label>
+      <label>Height (cm) <input type="number" name="heightCm" min="120" max="230" step="0.5" required></label>
+      <label>Weight (kg) <input type="number" name="weightKg" min="30" max="300" step="0.1" required></label>
+      <label>Activity
+        <select name="activityLevel">
+          <option value="SEDENTARY">Sedentary</option>
+          <option value="LIGHT">Light (1-3 days/wk)</option>
+          <option value="MODERATE">Moderate (3-5 days/wk)</option>
+          <option value="ACTIVE">Active (6-7 days/wk)</option>
+          <option value="VERY_ACTIVE">Very active</option>
+        </select>
+      </label>
+      <label>Goal
+        <select name="goal">
+          <option value="LOSE">Lose weight</option>
+          <option value="MAINTAIN">Maintain</option>
+          <option value="GAIN">Gain muscle</option>
+        </select>
+      </label>
+    </div>
+    <div id="targetsInfo" class="muted small"></div>
+    <div class="row">
+      <button value="save" id="saveProfile">Save</button>
+      <button value="cancel" class="ghost" formnovalidate>Close</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
